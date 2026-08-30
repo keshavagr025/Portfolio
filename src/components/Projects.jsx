@@ -39,12 +39,12 @@ const projects = [
     gradientGlow: 'from-purple-600/30 via-indigo-600/10 to-transparent'
   },
   {
-    title: 'sayCheese.ai',
+    title: 'SayCheese.ai',
     tech: ['React', 'Node.js', 'AI Vision', 'Python', 'Machine Learning'],
     description: 'AI-powered photography and instant smart photo capture platform featuring intelligent scene detection, automated filter recommendation, and facial expression analysis.',
     achievements: 'Engineered high-speed real-time image processing pipeline with smart photo optimization.',
     github: 'https://github.com/keshavagr025/sayCheese.ai',
-    live: 'https://saycheese-ai.onrender.com/',
+    live: 'https://saycheeseai.vercel.app/',
     image: '/image/project_saycheese.png',
     icon: Camera,
     badgeBg: 'bg-rose-500/10 text-rose-400 border-rose-500/30 shadow-[0_0_25px_rgba(244,63,94,0.25)]',
@@ -52,7 +52,7 @@ const projects = [
     gradientGlow: 'from-rose-600/30 via-pink-600/10 to-transparent'
   },
   {
-    title: 'Real-Time Cyber Chat',
+    title: 'Talkie-Walkie',
     tech: ['React', 'Socket.IO', 'Node.js', 'MongoDB', 'Web Audio'],
     description: 'Full-featured real-time chat platform with instant messaging, active user presence tracking, media sharing, and custom audio sound synthesis feedback.',
     achievements: 'Built low-latency Socket.IO event architecture supporting sub-50ms message broadcast with secure authentication.',
@@ -69,7 +69,7 @@ const projects = [
     tech: ['React', 'Node.js', 'OpenAI API', 'Vector DB', 'Express'],
     description: 'AI document intelligence and automated analysis platform for instant PDF context extraction, multi-document semantic search, and summary generation.',
     achievements: 'Implemented RAG (Retrieval-Augmented Generation) pipeline for accurate Q&A with source citations.',
-    github: 'https://github.com/keshavagr025/Docs-ai',
+    github: 'https://github.com/keshavagr025/Docs.Ai',
     live: 'https://docs-ai-app.onrender.com/',
     image: '/image/project_docsai.png',
     icon: FileText,
@@ -78,12 +78,12 @@ const projects = [
     gradientGlow: 'from-amber-600/30 via-orange-600/10 to-transparent'
   },
   {
-    title: 'appointToDoctor (HealthifNow)',
+    title: 'AppointToDoctor ~Wellora',
     tech: ['MERN Stack', 'Razorpay API', 'JWT', 'TailwindCSS'],
     description: 'Full-stack healthcare app enabling patients to find doctors, schedule appointments, process digital payments, and access medical records.',
     achievements: 'Integrated Razorpay payment gateway and real-time appointment availability calendar.',
-    github: 'https://github.com/keshavagr025/appointToDoctor',
-    live: 'https://appoint-to-doctor.onrender.com/',
+    github: 'https://github.com/keshavagr025/AppointToDoctor',
+    live: 'https://appoint-to-doctor.vercel.app/',
     image: '/image/project_appointdoctor.png',
     icon: HeartPulse,
     badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_25px_rgba(16,185,129,0.25)]',
