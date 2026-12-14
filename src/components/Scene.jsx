@@ -6,6 +6,7 @@ import Hero from './Hero';
 import Experience from './Experience';
 import Projects from './Projects';
 import Skills from './Skills';
+import Contributions from './Contributions';
 import Achievements from './Achievements';
 import Contact from './Contact';
 
@@ -160,6 +161,11 @@ export default function Scene() {
         {/* Page 5-8: Projects */}
         <div id="projects" className="w-screen flex flex-col py-20 px-4 md:px-12">
           <Projects />
+        </div>
+
+        {/* Page 9: Open Source & PRs */}
+        <div id="contributions" className="w-screen min-h-screen flex flex-col justify-center py-20 px-6 md:px-20">
+          <Contributions />
         </div>
 
         {/* Page 7: Achievements */}

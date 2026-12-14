@@ -1,7 +1,7 @@
 import React, { Suspense, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ScrollControls, Loader } from '@react-three/drei';
-import { User, BriefcaseBusiness, Folder, Code2, Mail, Trophy } from 'lucide-react';
+import { User, BriefcaseBusiness, Folder, Code2, Mail, Trophy, GitPullRequest } from 'lucide-react';
 import Scene from './components/Scene';
 import Intro from './components/Intro';
 
@@ -9,8 +9,9 @@ const NAV_LINKS = [
   { label: 'About',        id: 'about',        Icon: User },
   { label: 'Experience',   id: 'experience',   Icon: BriefcaseBusiness },
   { label: 'Skills',       id: 'skills',       Icon: Code2 },
-  { label: 'Projects',     id: 'projects',     Icon: Folder },
-  { label: 'Achievements', id: 'achievements', Icon: Trophy },
+  { label: 'Projects',      id: 'projects',      Icon: Folder },
+  { label: 'Open Source',   id: 'contributions', Icon: GitPullRequest },
+  { label: 'Achievements',  id: 'achievements',  Icon: Trophy },
   { label: 'Contact',      id: 'contact',      Icon: Mail },
 ];
 
@@ -121,11 +122,11 @@ function App() {
       const width = window.innerWidth;
       // Stacking of elements on mobile requires significantly more scroll height
       if (width < 768) {
-        setPages(21);
+        setPages(23);
       } else if (width < 1024) {
-        setPages(16);
+        setPages(17.5);
       } else {
-        setPages(12.5);
+        setPages(14);
       }
     };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Star, GitPullRequest, Code } from 'lucide-react';
+import { Trophy, Star, GitPullRequest, Code, ExternalLink } from 'lucide-react';
 
 const achievements = [
   {
@@ -34,6 +34,8 @@ const achievements = [
     title: 'Open Source: The Mifos Initiative',
     org: 'Nov 2025 – Present',
     desc: 'Patched 5+ API/auth defects in Docker + OpenAPI microservice architecture spanning 3 repositories.',
+    link: 'https://github.com/openMF/mcp-mifosx-self-service/pulls?q=is%3Apr+author%3Akeshavagr025',
+    linkLabel: 'View PRs (#24, #19, #7)',
   },
   {
     icon: GitPullRequest,
@@ -42,6 +44,8 @@ const achievements = [
     title: 'Hacktoberfest 2024',
     org: 'Oct 2024',
     desc: 'Earned 4 completion badges with 8+ merged PRs in open-source projects.',
+    link: 'https://github.com/pulls?q=is%3Apr+author%3Akeshavagr025+is%3Amerged',
+    linkLabel: 'View Merged PRs',
   },
   {
     icon: Code,
@@ -50,6 +54,8 @@ const achievements = [
     title: 'GSSoC 2024 Contributor',
     org: 'Jun 2024',
     desc: 'Submitted 20+ accepted PRs covering feature additions, bug fixes, and documentation upgrades.',
+    link: 'https://github.com/pulls?q=is%3Apr+author%3Akeshavagr025',
+    linkLabel: 'View All PRs',
   },
 ];
 
@@ -85,6 +91,16 @@ export default function Achievements() {
                 <h3 className="text-white font-semibold text-base mb-1 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
                 <p className={`text-xs font-mono mb-3 ${item.color}`}>{item.org}</p>
                 <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-1.5 mt-3 text-xs font-mono ${item.color} hover:underline`}
+                  >
+                    {item.linkLabel} <ExternalLink size={12} />
+                  </a>
+                )}
               </motion.div>
             );
           })}
