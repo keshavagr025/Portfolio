@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Scroll, Stars } from '@react-three/drei';
+import { Scroll, Stars, Float, MeshTransmissionMaterial, useScroll } from '@react-three/drei';
 import * as THREE from 'three';
 import Hero from './Hero';
 import Experience from './Experience';
@@ -131,11 +131,132 @@ function About() {
   );
 }
 
-export default function Scene() {
+/* ─── Option 1: Executive Obsidian & Glass Core ─── */
+function ObsidianGlassCore() {
+  const coreRef = useRef();
+  const ring1Ref = useRef();
+  const ring2Ref = useRef();
+  const scroll = useScroll();
+
+  useFrame((state, delta) => {
+    const offset = scroll ? scroll.offset : 0;
+    const t = state.clock.elapsedTime;
+    if (coreRef.current) {
+      coreRef.current.rotation.y += delta * 0.22;
+      coreRef.current.rotation.x = THREE.MathUtils.lerp(coreRef.current.rotation.x, state.mouse.y * 0.3 + offset * Math.PI, 0.05);
+      coreRef.current.position.x = THREE.MathUtils.lerp(coreRef.current.position.x, Math.sin(offset * Math.PI * 2) * 2.5, 0.05);
+    }
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.z = t * 0.18;
+      ring1Ref.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.3) * 0.1;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.z = -t * 0.14;
+      ring2Ref.current.rotation.y = Math.PI / 4 + Math.cos(t * 0.25) * 0.1;
+    }
+  });
+
+  return (
+    <group position={[0, 0, -3]}>
+      <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.8}>
+        <group ref={coreRef}>
+          {/* Inner Metallic Core */}
+          <mesh>
+            <icosahedronGeometry args={[1.1, 1]} />
+            <meshStandardMaterial color="#0f172a" metalness={0.95} roughness={0.15} />
+          </mesh>
+          {/* Outer Realistic Glass Shell */}
+          <mesh>
+            <icosahedronGeometry args={[1.75, 2]} />
+            <MeshTransmissionMaterial
+              backside
+              samples={4}
+              thickness={0.6}
+              roughness={0.08}
+              ior={1.45}
+              transmission={0.92}
+              color="#38bdf8"
+            />
+          </mesh>
+        </group>
+      </Float>
+      <mesh ref={ring1Ref}>
+        <torusGeometry args={[2.8, 0.012, 16, 120]} />
+        <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={1.2} metalness={0.8} roughness={0.2} />
+      </mesh>
+      <mesh ref={ring2Ref}>
+        <torusGeometry args={[3.4, 0.01, 16, 120]} />
+        <meshStandardMaterial color="#818cf8" emissive="#4f46e5" emissiveIntensity={1.0} metalness={0.8} roughness={0.2} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ─── Option 2: Interactive 3D AI Lab / Workstation ─── */
+function AILabWorkspace() {
+  const labRef = useRef();
+  const scroll = useScroll();
+
+  useFrame((state) => {
+    const offset = scroll ? scroll.offset : 0;
+    const t = state.clock.elapsedTime;
+    if (labRef.current) {
+      labRef.current.rotation.y = THREE.MathUtils.lerp(
+        labRef.current.rotation.y,
+        -0.35 + offset * Math.PI * 1.2 + state.mouse.x * 0.25,
+        0.05
+      );
+      labRef.current.rotation.x = THREE.MathUtils.lerp(
+        labRef.current.rotation.x,
+        0.15 + state.mouse.y * 0.1,
+        0.05
+      );
+      labRef.current.position.y = Math.sin(t * 0.8) * 0.12 - 0.5;
+    }
+  });
+
+  return (
+    <group ref={labRef} position={[2.2, -0.5, -3.5]}>
+      {/* Desk Base */}
+      <mesh position={[0, -0.8, 0]}>
+        <boxGeometry args={[4.2, 0.12, 2.0]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.85} roughness={0.25} />
+      </mesh>
+      {/* Main Ultrawide Monitor */}
+      <group position={[0, 0.35, -0.45]}>
+        <mesh>
+          <boxGeometry args={[2.6, 1.35, 0.08]} />
+          <meshStandardMaterial color="#020617" metalness={0.9} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0, 0.05]}>
+          <planeGeometry args={[2.45, 1.2]} />
+          <meshStandardMaterial color="#0ea5e9" emissive="#0284c7" emissiveIntensity={0.85} roughness={0.1} />
+        </mesh>
+        {/* Monitor Stand */}
+        <mesh position={[0, -0.85, -0.05]}>
+          <boxGeometry args={[0.18, 0.55, 0.12]} />
+          <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.2} />
+        </mesh>
+      </group>
+      {/* Floating AI Neural Core above desk */}
+      <Float speed={2} rotationIntensity={0.6} floatIntensity={0.6}>
+        <mesh position={[1.45, 0.65, 0.35]}>
+          <octahedronGeometry args={[0.45, 0]} />
+          <meshStandardMaterial color="#10b981" emissive="#059669" emissiveIntensity={1.6} wireframe />
+        </mesh>
+      </Float>
+      {/* Ambient Desk Glow */}
+      <pointLight position={[0, 0.6, 0.8]} intensity={2.5} color="#38bdf8" distance={8} />
+    </group>
+  );
+}
+
+export default function Scene({ designMode = 'obsidian' }) {
   return (
     <>
-      <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+      <Stars radius={100} depth={50} count={4000} factor={3.5} saturation={0} fade speed={0.8} />
       <NeuralNetwork />
+      {designMode === 'obsidian' ? <ObsidianGlassCore /> : <AILabWorkspace />}
 
       <Scroll html style={{ width: '100%', height: '100%' }}>
         {/* Page 1: Hero */}

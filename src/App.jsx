@@ -4,6 +4,7 @@ import { ScrollControls, Loader } from '@react-three/drei';
 import { User, BriefcaseBusiness, Folder, Code2, Mail, Trophy, GitPullRequest } from 'lucide-react';
 import Scene from './components/Scene';
 import Intro from './components/Intro';
+import EditorialPortfolio from './components/EditorialPortfolio';
 
 const NAV_LINKS = [
   { label: 'About',        id: 'about',        Icon: User },
@@ -56,7 +57,11 @@ function Navbar() {
 
     setupObserver();
 
-    return () => {
+    if (designMode === 'editorial') {
+    return <EditorialPortfolio onSwitchTo3D={() => setDesignMode('obsidian')} />;
+  }
+
+  return () => {
       if (observer) observer.disconnect();
       if (timeoutId) clearTimeout(timeoutId);
     };
@@ -70,6 +75,10 @@ function Navbar() {
     }
   };
 
+  if (designMode === 'editorial') {
+    return <EditorialPortfolio onSwitchTo3D={() => setDesignMode('obsidian')} />;
+  }
+
   return (
     <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-3">
       {/* Vertical line behind icons */}
@@ -77,7 +86,11 @@ function Navbar() {
 
       {NAV_LINKS.map(({ label, id, Icon }) => {
         const isActive = active === id;
-        return (
+        if (designMode === 'editorial') {
+    return <EditorialPortfolio onSwitchTo3D={() => setDesignMode('obsidian')} />;
+  }
+
+  return (
           <a
             key={id}
             href={`#${id}`}
@@ -116,6 +129,7 @@ function Navbar() {
 function App() {
   const [pages, setPages] = useState(9.5);
   const [isLoading, setIsLoading] = useState(true);
+  const [designMode, setDesignMode] = useState('editorial');
 
   useEffect(() => {
     const handleResize = () => {
@@ -135,6 +149,14 @@ function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  if (designMode === 'editorial') {
+    return <EditorialPortfolio onSwitchTo3D={() => setDesignMode('obsidian')} />;
+  }
+
+  if (designMode === 'editorial') {
+    return <EditorialPortfolio onSwitchTo3D={() => setDesignMode('obsidian')} />;
+  }
+
   return (
     <div className="w-screen h-screen bg-[#00040a] overflow-hidden text-white font-sans">
       {/* Full-screen Loading / Intro Page */}
@@ -143,17 +165,47 @@ function App() {
       )}
 
       {/* Main Portfolio (rendered once loaded) */}
+      {/* Live 3D Design Blueprint Switcher */}
+      <div className="fixed top-5 left-5 z-50 flex items-center gap-1.5 p-1 rounded-xl bg-slate-950/75 backdrop-blur-xl border border-white/10 shadow-lg">
+        <button
+          onClick={() => setDesignMode('editorial')}
+          className="px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white transition-all"
+        >
+          Editorial Light
+        </button>
+        <button
+          onClick={() => setDesignMode('obsidian')}
+          className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+            designMode === 'obsidian'
+              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          01 · Obsidian Glass
+        </button>
+        <button
+          onClick={() => setDesignMode('ailab')}
+          className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+            designMode === 'ailab'
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          02 · 3D AI Lab
+        </button>
+      </div>
+
       <Navbar />
 
       <Canvas shadows camera={{ position: [0, 0, 10], fov: 45 }}>
-        <color attach="background" args={['#000814']} />
+        <color attach="background" args={[designMode === 'obsidian' ? '#030712' : '#020617']} />
         <fog attach="fog" args={['#000814', 5, 40]} />
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 10]} intensity={1} />
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[10, 10, 10]} intensity={1.2} />
 
         <Suspense fallback={null}>
           <ScrollControls pages={pages} damping={0.2}>
-            <Scene />
+            <Scene designMode={designMode} />
           </ScrollControls>
         </Suspense>
       </Canvas>
