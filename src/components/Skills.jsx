@@ -2,11 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const skills = {
-  Programming: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'],
-  Backend: ['Node.js', 'Express.js', 'Django', 'Flask', 'REST APIs', 'FastAPI'],
-  Frontend: ['React.js', 'Next.js', 'Redux Toolkit', 'Tailwind CSS', 'Bootstrap'],
-  Databases: ['MySQL', 'PostgreSQL', 'MongoDB'],
-  Tools: ['Docker', 'Git', 'GitHub', 'Linux']
+  Programming: ['C', 'C++', 'Python', 'Java', 'JavaScript', 'TypeScript'],
+  Backend: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'Flask'],
+  Databases: ['MySQL', 'MongoDB', 'Supabase'],
+  Frontend: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS'],
+  'AI / ML': ['Machine Learning', 'Deep Learning', 'Generative AI', 'LLMs', 'NLP', 'Computer Vision', 'RAG'],
+  'Cloud & Tools': ['AWS', 'Vercel', 'Render', 'Netlify', 'Streamlit', 'Git', 'GitHub', 'Docker', 'Postman', 'Jira', 'Jupyter Notebook']
 };
 
 export default function Skills() {

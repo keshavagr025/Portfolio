@@ -395,17 +395,21 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 architectures, improving CI/CD pipelines, and fixing core bugs across Kestra, C2SI
                 ImageLab, and The Mifos Initiative.
               </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {['React', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'MongoDB', 'PostgreSQL', 'Docker'].map(
-                  (skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-full bg-neutral-100 text-[11px] font-mono text-neutral-700"
-                    >
-                      {skill}
-                    </span>
-                  )
-                )}
+              <div className="space-y-2.5 pt-2 text-xs">
+                {[
+                  { cat: 'Programming', items: 'C, C++, Python, Java, JavaScript, TypeScript' },
+                  { cat: 'Backend', items: 'Node.js, Express.js, FastAPI, REST APIs, Flask' },
+                  { cat: 'Databases', items: 'MySQL, MongoDB, Supabase' },
+                  { cat: 'Frontend', items: 'HTML5, CSS3, JavaScript, React.js, Tailwind CSS' },
+                  { cat: 'AI/ML', items: 'Machine Learning, Deep Learning, Generative AI, LLMs, NLP, Computer Vision, RAG' },
+                  { cat: 'Cloud', items: 'AWS, Vercel, Render, Netlify, Streamlit' },
+                  { cat: 'Tools', items: 'Git, GitHub, Docker, Postman, Jira, Jupyter Notebook' },
+                ].map((row) => (
+                  <div key={row.cat} className="flex flex-col sm:flex-row sm:gap-2">
+                    <span className="font-mono font-semibold text-[#111111] shrink-0">{row.cat}:</span>
+                    <span className="text-neutral-600">{row.items}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
