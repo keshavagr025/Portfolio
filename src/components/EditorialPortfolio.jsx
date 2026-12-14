@@ -225,33 +225,6 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
           </div>
         </section>
 
-        {/* Editorial Quick Facts */}
-        <section className="pb-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { value: '30+', label: 'Merged Open-Source PRs' },
-              { value: '650+', label: 'LeetCode Problems Solved' },
-              { value: '600+', label: 'Teams · Hacksagon Runner-up' },
-              { value: '<50ms', label: 'Real-Time Socket.IO Latency' },
-            ].map((fact) => (
-              <div
-                key={fact.label}
-                className="p-5 rounded-2xl bg-[#f7f7f8] border border-neutral-200/80"
-              >
-                <div
-                  className="text-3xl md:text-4xl text-[#111111] tracking-tight"
-                  style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-                >
-                  {fact.value}
-                </div>
-                <div className="text-xs font-mono text-neutral-500 mt-1.5">
-                  {fact.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Bento Showcase Grid */}
         <section id="work" className="pb-24">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
