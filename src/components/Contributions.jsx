@@ -4,6 +4,52 @@ import { GitPullRequest, ExternalLink, Github, GitMerge, Terminal, Sparkles } fr
 
 const contributions = [
   {
+    org: 'Kestra (kestra-io)',
+    repo: 'kestra-io/kestra',
+    repoUrl: 'https://github.com/kestra-io/kestra',
+    period: '2026',
+    role: 'Open Source Contributor',
+    summary:
+      'Identified and reported core expression evaluation bugs in Kestra’s TruthUtils and Assert task execution.',
+    accent: 'text-purple-400',
+    borderAccent: 'border-purple-500/30',
+    badgeBg: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
+    prs: [
+      {
+        number: 'Issue #20311',
+        title: 'TruthUtils.isFalsy(null) returns false, so Assert passes on a null condition',
+        url: 'https://github.com/kestra-io/kestra/issues/20311',
+        status: 'Issue',
+      },
+      {
+        number: 'PRs',
+        title: 'View authored pull requests in kestra-io/kestra',
+        url: 'https://github.com/kestra-io/kestra/pulls?q=is%3Apr+author%3Akeshavagr025',
+        status: 'PR',
+      },
+    ],
+  },
+  {
+    org: 'SCoRe Lab — ImageLab',
+    repo: 'scorelab/ImageLab',
+    repoUrl: 'https://github.com/scorelab/ImageLab',
+    period: 'Open Source',
+    role: 'Contributor',
+    summary:
+      'Contributed to SCoRe Lab’s interactive image processing platform built with Java/JavaFX, OpenCV, and Blockly.',
+    accent: 'text-sky-400',
+    borderAccent: 'border-sky-500/30',
+    badgeBg: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
+    prs: [
+      {
+        number: 'PRs',
+        title: 'View authored pull requests in scorelab/ImageLab',
+        url: 'https://github.com/scorelab/ImageLab/pulls?q=is%3Apr+author%3Akeshavagr025',
+        status: 'PR',
+      },
+    ],
+  },
+  {
     org: 'The Mifos Initiative (openMF)',
     repo: 'openMF/mcp-mifosx-self-service',
     repoUrl: 'https://github.com/openMF/mcp-mifosx-self-service',
@@ -97,6 +143,24 @@ export default function Contributions() {
           <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto mt-3">
             Real-world contributions, architectural refactors, CI/CD optimizations, and merged pull requests across open-source organizations.
           </p>
+
+          {/* Merged PRs Summary Strip */}
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://github.com/pulls?q=is%3Apr+author%3Akeshavagr025+is%3Amerged"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs md:text-sm font-semibold hover:bg-emerald-500/20 transition-all"
+            >
+              <GitMerge size={15} />
+              30+ Merged PRs
+              <ExternalLink size={12} />
+            </a>
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-mono text-xs md:text-sm">
+              <Github size={15} className="text-cyan-400" />
+              5+ Open-Source Orgs &amp; Programs
+            </span>
+          </div>
         </div>
 
         {/* Contribution Cards */}
