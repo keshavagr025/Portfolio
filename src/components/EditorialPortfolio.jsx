@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Tilt from 'react-parallax-tilt';
 import { ArrowUpRight, GitMerge, Github, ExternalLink } from 'lucide-react';
 
 const PROJECTS = [
@@ -207,9 +208,17 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
               { value: '600+', label: 'Teams · Hacksagon Runner-up' },
               { value: '<50ms', label: 'Real-Time Socket.IO Latency' },
             ].map((fact) => (
-              <div
+              <Tilt
                 key={fact.label}
-                className="p-5 rounded-2xl bg-[#f7f7f8] border border-neutral-200/80"
+                tiltMaxAngleX={8}
+                tiltMaxAngleY={8}
+                glareEnable
+                glareMaxOpacity={0.22}
+                glareColor="#ffffff"
+                glarePosition="all"
+                scale={1.03}
+                transitionSpeed={400}
+                className="p-5 rounded-2xl bg-[#f7f7f8] border border-neutral-200/80 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div
                   className="text-3xl md:text-4xl text-[#111111] tracking-tight"
@@ -220,7 +229,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 <div className="text-xs font-mono text-neutral-500 mt-1.5">
                   {fact.label}
                 </div>
-              </div>
+              </Tilt>
             ))}
           </div>
         </section>
@@ -235,8 +244,19 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className={`${project.span} group rounded-3xl bg-[#f7f7f8] border border-neutral-200/80 overflow-hidden flex flex-col justify-between hover:border-neutral-300 transition-all duration-300`}
+                className={project.span}
               >
+                <Tilt
+                  tiltMaxAngleX={5}
+                  tiltMaxAngleY={5}
+                  glareEnable
+                  glareMaxOpacity={0.15}
+                  glareColor="#ffffff"
+                  glarePosition="all"
+                  scale={1.015}
+                  transitionSpeed={450}
+                  className="h-full group rounded-3xl bg-[#f7f7f8] border border-neutral-200/80 overflow-hidden flex flex-col justify-between hover:border-neutral-300 hover:shadow-xl hover:shadow-black/5 transition-all duration-300"
+                >
                 <div className="overflow-hidden bg-neutral-100">
                   <img
                     src={project.image}
@@ -291,6 +311,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                     ))}
                   </div>
                 </div>
+                </Tilt>
               </motion.article>
             ))}
           </div>
