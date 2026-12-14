@@ -134,6 +134,13 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
             </span>
           </div>
 
+          <nav className="hidden md:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase text-neutral-600">
+            <a href="#work" className="hover:text-black transition-colors">Work</a>
+            <a href="#experience" className="hover:text-black transition-colors">Experience</a>
+            <a href="#about" className="hover:text-black transition-colors">About</a>
+            <a href="#contact" className="hover:text-black transition-colors">Contact</a>
+          </nav>
+
           <div className="flex items-center gap-3">
             {onSwitchTo3D && (
               <button
@@ -318,7 +325,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
         </section>
 
         {/* Recent Adventures (Experience & Open Source PRs) */}
-        <section className="py-20 border-t border-neutral-200">
+        <section id="experience" className="py-20 border-t border-neutral-200 scroll-mt-20">
           <div className="mb-12 flex items-end justify-between">
             <h2
               className="text-3xl md:text-4xl text-[#111111] tracking-tight"
@@ -359,7 +366,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
         </section>
 
         {/* Editorial About / Story */}
-        <section className="py-20 border-t border-neutral-200">
+        <section id="about" className="py-20 border-t border-neutral-200 scroll-mt-20">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4">
               <h2
@@ -405,7 +412,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
         </section>
 
         {/* Editorial Footer */}
-        <footer className="pt-16 pb-14 border-t border-neutral-200">
+        <footer id="contact" className="pt-16 pb-14 border-t border-neutral-200 scroll-mt-20">
           <h2
             className="text-4xl sm:text-6xl md:text-[5rem] leading-[1.02] tracking-tight text-[#111111]"
             style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
