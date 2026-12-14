@@ -38,14 +38,14 @@ const PROJECTS = [
     span: 'md:col-span-7',
   },
   {
-    title: 'Docs.ai',
-    subtitle: 'RAG Document Intelligence',
+    title: 'Mārg-Drishti',
+    subtitle: 'YOLOv8 Road Distress & Pothole Segmentation',
     description:
-      'AI document intelligence and automated analysis platform for instant PDF context extraction, multi-document semantic search, and summary generation with citations.',
-    image: '/image/project_docsai.png',
-    github: 'https://github.com/keshavagr025/Docs.Ai',
-    live: 'https://docs-ai-app.onrender.com/',
-    tags: ['React', 'OpenAI', 'Vector DB', 'Express'],
+      'Real-time road distress and pothole segmentation system using fine-tuned YOLOv8 on dashcam feeds—auto-geotags GPS coordinates, estimates damage severity, and dispatches automated maintenance tickets.',
+    image: '/image/project_margdrishti.jpg',
+    github: 'https://github.com/keshavagr025/Pothole-Detection',
+    live: 'https://pothole-detection-pi-lovat.vercel.app/',
+    tags: ['Python', 'YOLOv8', 'FastAPI', 'React', 'Leaflet GPS'],
     span: 'md:col-span-5',
   },
   {
