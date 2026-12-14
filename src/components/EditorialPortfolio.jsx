@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
-import { ArrowUpRight, GitMerge, Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, GitMerge, Github, ExternalLink, Eye } from 'lucide-react';
 
 const PROJECTS = [
   {
@@ -118,6 +118,29 @@ const ADVENTURES = [
 ];
 
 export default function EditorialPortfolio({ onSwitchTo3D }) {
+  const [views, setViews] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('https://api.counterapi.dev/v1/keshavagr025-portfolio/views/up')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Counter unavailable'))))
+      .then((data) => {
+        if (!cancelled && typeof data?.count === 'number') {
+          setViews(data.count);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          const stored = Number(localStorage.getItem('portfolio_views') || '100') + 1;
+          localStorage.setItem('portfolio_views', String(stored));
+          setViews(stored);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#111111] selection:bg-blue-100 selection:text-blue-900">
       {/* Top Minimal Header */}
@@ -458,7 +481,15 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 Read CV
               </a>
             </div>
-            <span>keshavagr204@gmail.com</span>
+            <div className="flex items-center gap-4">
+              {views !== null && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-neutral-500">
+                  <Eye size={13} />
+                  {views.toLocaleString()} views
+                </span>
+              )}
+              <span>keshavagr204@gmail.com</span>
+            </div>
           </div>
         </footer>
       </main>
