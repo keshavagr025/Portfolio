@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
-import { ArrowUpRight, GitMerge, Github, ExternalLink, Eye } from 'lucide-react';
+import { ArrowUpRight, GitMerge, Github, ExternalLink, Eye, Sun, Moon } from 'lucide-react';
 
 const PROJECTS = [
   {
@@ -119,6 +119,15 @@ const ADVENTURES = [
 
 export default function EditorialPortfolio({ onSwitchTo3D }) {
   const [views, setViews] = useState(null);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('editorial_dark') === 'true');
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => {
+      const next = !prev;
+      localStorage.setItem('editorial_dark', String(next));
+      return next;
+    });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -142,40 +151,73 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#111111] selection:bg-blue-100 selection:text-blue-900">
+    <div
+      className={`min-h-screen transition-colors duration-300 selection:bg-blue-500/20 ${
+        darkMode ? 'editorial-dark bg-[#0a0a0b] text-[#f5f5f5]' : 'bg-[#ffffff] text-[#111111]'
+      }`}
+    >
       {/* Top Minimal Header */}
-      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 backdrop-blur-md transition-colors duration-300 ${
+          darkMode ? 'bg-[#0a0a0b]/85 border-b border-white/5' : 'bg-white/85'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
               src="/image/keshav.jpeg"
               alt="Keshav Agrawal"
-              className="w-9 h-9 rounded-full object-cover object-top border border-black/10"
+              className={`w-9 h-9 rounded-full object-cover object-top border ${
+                darkMode ? 'border-white/15' : 'border-black/10'
+              }`}
             />
-            <span className="text-sm font-medium tracking-tight text-neutral-800">
+            <span className={`text-sm font-medium tracking-tight ${darkMode ? 'text-neutral-100' : 'text-neutral-800'}`}>
               Keshav Agrawal
             </span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase text-neutral-600">
-            <a href="#work" className="hover:text-black transition-colors">Work</a>
-            <a href="#experience" className="hover:text-black transition-colors">Experience</a>
-            <a href="#about" className="hover:text-black transition-colors">About</a>
-            <a href="#contact" className="hover:text-black transition-colors">Contact</a>
+          <nav
+            className={`hidden md:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase ${
+              darkMode ? 'text-neutral-400' : 'text-neutral-600'
+            }`}
+          >
+            <a href="#work" className={`transition-colors ${darkMode ? 'hover:text-white' : 'hover:text-black'}`}>Work</a>
+            <a href="#experience" className={`transition-colors ${darkMode ? 'hover:text-white' : 'hover:text-black'}`}>Experience</a>
+            <a href="#about" className={`transition-colors ${darkMode ? 'hover:text-white' : 'hover:text-black'}`}>About</a>
+            <a href="#contact" className={`transition-colors ${darkMode ? 'hover:text-white' : 'hover:text-black'}`}>Contact</a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleDarkMode}
+              aria-label="Toggle dark mode"
+              className={`p-2 rounded-full border transition-colors ${
+                darkMode
+                  ? 'border-white/15 text-neutral-300 hover:text-white hover:border-white/30'
+                  : 'border-neutral-200 text-neutral-600 hover:text-black hover:border-neutral-400'
+              }`}
+            >
+              {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
             {onSwitchTo3D && (
               <button
                 onClick={onSwitchTo3D}
-                className="px-3.5 py-1.5 rounded-full border border-neutral-200 text-xs font-medium text-neutral-600 hover:text-black hover:border-neutral-400 transition-colors"
+                className={`px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+                  darkMode
+                    ? 'border-white/15 text-neutral-300 hover:text-white hover:border-white/30'
+                    : 'border-neutral-200 text-neutral-600 hover:text-black hover:border-neutral-400'
+                }`}
               >
                 3D Mode
               </button>
             )}
             <a
               href="mailto:keshavagr204@gmail.com"
-              className="px-5 py-2 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors"
+              className={`px-5 py-2 rounded-full text-xs font-medium transition-colors ${
+                darkMode
+                  ? 'bg-white text-[#0a0a0b] hover:bg-neutral-200'
+                  : 'bg-[#111111] text-white hover:bg-neutral-800'
+              }`}
             >
               Get in touch
             </a>
@@ -248,10 +290,16 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 glarePosition="all"
                 scale={1.03}
                 transitionSpeed={400}
-                className="p-5 rounded-2xl bg-[#f7f7f8] border border-neutral-200/80 shadow-sm hover:shadow-md transition-shadow"
+                className={`p-5 rounded-2xl border shadow-sm hover:shadow-md transition-shadow ${
+                  darkMode
+                    ? 'bg-[#141416] border-white/10'
+                    : 'bg-[#f7f7f8] border-neutral-200/80'
+                }`}
               >
                 <div
-                  className="text-3xl md:text-4xl text-[#111111] tracking-tight"
+                  className={`text-3xl md:text-4xl tracking-tight ${
+                    darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'
+                  }`}
                   style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                 >
                   {fact.value}
@@ -285,7 +333,11 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                   glarePosition="all"
                   scale={1.015}
                   transitionSpeed={450}
-                  className="h-full group rounded-3xl bg-[#f7f7f8] border border-neutral-200/80 overflow-hidden flex flex-col justify-between hover:border-neutral-300 hover:shadow-xl hover:shadow-black/5 transition-all duration-300"
+                  className={`h-full group rounded-3xl border overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 ${
+                    darkMode
+                      ? 'bg-[#141416] border-white/10 hover:border-white/20 hover:shadow-black/40'
+                      : 'bg-[#f7f7f8] border-neutral-200/80 hover:border-neutral-300 hover:shadow-black/5'
+                  }`}
                 >
                 <div className="overflow-hidden bg-neutral-100">
                   <img
@@ -298,7 +350,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 <div className="p-6 md:p-7 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-lg md:text-xl font-semibold text-[#111111] tracking-tight">
+                      <h3 className={`text-lg md:text-xl font-semibold tracking-tight ${darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'}`}>
                         {project.title}
                       </h3>
                       <div className="flex items-center gap-2 shrink-0">
@@ -441,7 +493,9 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
         {/* Editorial Footer */}
         <footer id="contact" className="pt-16 pb-14 border-t border-neutral-200 scroll-mt-20">
           <h2
-            className="text-4xl sm:text-6xl md:text-[5rem] leading-[1.02] tracking-tight text-[#111111]"
+            className={`text-4xl sm:text-6xl md:text-[5rem] leading-[1.02] tracking-tight ${
+              darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'
+            }`}
             style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
           >
             Build the world with <span className="italic">intention</span>
