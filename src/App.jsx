@@ -98,10 +98,10 @@ function Navbar() {
 
             {/* Icon button */}
             <div
-              className={`relative z-10 w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300
+              className={`relative z-10 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300
                 ${isActive
-                  ? 'bg-cyan-500/20 border border-cyan-500/60 text-cyan-400 shadow-[0_0_18px_rgba(6,182,212,0.5)]'
-                  : 'bg-black/40 border border-white/10 text-gray-500 hover:text-cyan-400 hover:border-cyan-500/40 hover:bg-cyan-500/10'
+                  ? 'bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.35)]'
+                  : 'bg-slate-950/70 backdrop-blur-md border border-white/10 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40 hover:bg-cyan-500/10'
                 }`}
             >
               <Icon size={18} strokeWidth={isActive ? 2.5 : 1.5} />

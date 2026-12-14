@@ -51,70 +51,65 @@ export default function Hero() {
       transition={{ duration: 0.9 }}
       className="flex flex-col items-center justify-center text-center w-full max-w-2xl mx-auto gap-5 px-6"
     >
-      {/* Code-style label */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+      {/* Professional Status Pill */}
+      <motion.div
+        initial={{ opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="font-mono text-cyan-500/60 text-xs tracking-widest"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-300 font-mono text-xs tracking-wide"
       >
-        // Error 404: Life not found, coding continues
-      </motion.p>
+        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        Open to Full-Stack &amp; AI Engineering Roles
+      </motion.div>
 
-      {/* NAME — first name large white, last name cyan */}
-      <div className="leading-[0.9] -space-y-1">
+      {/* NAME — crisp executive typography */}
+      <div className="leading-[0.95] -space-y-1">
         <motion.h1
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.7 }}
-          className="text-7xl md:text-[7rem] font-black text-white tracking-tighter"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="text-6xl md:text-[5.5rem] font-extrabold text-white tracking-tight"
         >
-          Keshav
-        </motion.h1>
-        <motion.h1
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.35, duration: 0.7 }}
-          className="text-7xl md:text-[7rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400"
-        >
-          Agrawal
+          Keshav{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400">
+            Agrawal
+          </span>
         </motion.h1>
       </div>
 
       {/* Typing role */}
-      <p className="text-xs md:text-sm font-mono uppercase tracking-[0.25em] text-gray-500 min-h-[1.2rem]">
+      <p className="text-xs md:text-sm font-mono uppercase tracking-[0.22em] text-slate-400 min-h-[1.2rem]">
         {displayed}<span className="animate-pulse text-cyan-400">|</span>
       </p>
 
-
-      {/* Tagline — relatable & personal */}
-      <p className="text-sm text-gray-500 max-w-xs leading-relaxed">
-        Building AI-powered products with MERN Stack. The future is intelligent — I'm shipping it.
+      {/* Tagline */}
+      <p className="text-sm md:text-base text-slate-300 max-w-lg leading-relaxed">
+        Building production-grade AI applications and scalable MERN systems—bridging LLM intelligence with clean full-stack engineering.
       </p>
 
-      {/* 3 stacked buttons */}
-      <div className="flex flex-col gap-3 w-full mt-1">
+      {/* Horizontal Action Buttons */}
+      <div className="flex flex-wrap items-center justify-center gap-3 w-full mt-2">
         <a
           href="#contact"
           onClick={(e) => handleScroll(e, 'contact')}
-          className="w-full py-3.5 rounded-2xl bg-white text-black font-semibold text-sm hover:bg-gray-100 active:scale-95 transition-all text-center"
+          className="px-6 py-3 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 active:scale-95 transition-all shadow-lg shadow-white/10"
         >
           Get In Touch
         </a>
         <a
           href="#projects"
           onClick={(e) => handleScroll(e, 'projects')}
-          className="w-full py-3.5 rounded-2xl border border-white/20 text-white font-semibold text-sm hover:bg-white/10 active:scale-95 transition-all text-center"
+          className="px-6 py-3 rounded-xl border border-white/15 bg-white/5 text-white font-semibold text-sm hover:bg-white/10 hover:border-white/30 active:scale-95 transition-all"
         >
           View Work
         </a>
         <a
           href="/resume.pdf"
           download
-          className="w-full py-3.5 rounded-2xl border border-white/20 text-white font-semibold text-sm hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-2"
+          className="px-6 py-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 font-semibold text-sm hover:bg-cyan-500/20 active:scale-95 transition-all flex items-center justify-center gap-2"
         >
-          <Download size={14} />
-          Download Resume
+          <Download size={15} />
+          Resume
         </a>
       </div>
 
