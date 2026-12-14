@@ -30,21 +30,21 @@ const contributions = [
     ],
   },
   {
-    org: 'SCoRe Lab — ImageLab',
-    repo: 'scorelab/ImageLab',
-    repoUrl: 'https://github.com/scorelab/ImageLab',
+    org: 'C2SI — ImageLab',
+    repo: 'c2siorg/ImageLab',
+    repoUrl: 'https://github.com/c2siorg/ImageLab',
     period: 'Open Source',
     role: 'Contributor',
     summary:
-      'Contributed to SCoRe Lab’s interactive image processing platform built with Java/JavaFX, OpenCV, and Blockly.',
+      'Contributed to C2SI’s interactive image processing platform built with Java/JavaFX, OpenCV, and Blockly.',
     accent: 'text-sky-400',
     borderAccent: 'border-sky-500/30',
     badgeBg: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
     prs: [
       {
         number: 'PRs',
-        title: 'View authored pull requests in scorelab/ImageLab',
-        url: 'https://github.com/scorelab/ImageLab/pulls?q=is%3Apr+author%3Akeshavagr025',
+        title: 'View authored pull requests in c2siorg/ImageLab',
+        url: 'https://github.com/c2siorg/ImageLab/pulls?q=is%3Apr+author%3Akeshavagr025',
         status: 'PR',
       },
     ],
