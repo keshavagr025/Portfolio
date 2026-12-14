@@ -356,7 +356,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
               </p>
               <p>
                 From integrating Groq, OpenAI, and Claude into production MERN applications to
-                solving 650+ DSA problems on LeetCode, I care deeply about both system reliability
+                solving 750+ DSA problems on LeetCode, I care deeply about both system reliability
                 and user experience.
               </p>
             </div>
