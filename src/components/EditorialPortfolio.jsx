@@ -377,7 +377,12 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                       </div>
                     </div>
                     <p className="text-xs font-mono text-neutral-500 mt-1">{project.subtitle}</p>
-                    <p className="text-sm text-neutral-600 mt-3 leading-relaxed">
+                    <p
+                      className={`text-base md:text-lg mt-3 leading-relaxed ${
+                        darkMode ? 'text-neutral-200' : 'text-neutral-800'
+                      }`}
+                      style={{ fontFamily: "'Caveat', cursive" }}
+                    >
                       {project.description}
                     </p>
                   </div>
