@@ -236,7 +236,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
           >
             <h1
               className="text-4xl sm:text-5xl md:text-[3.75rem] leading-[1.08] tracking-tight text-[#111111]"
-              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+              style={{ fontFamily: "'Dancing Script', cursive" }}
             >
               Hello, I&apos;m Keshav building{' '}
               <span className="text-[#2563eb]">intelligent systems</span> that embody{' '}
@@ -300,7 +300,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                   className={`text-3xl md:text-4xl tracking-tight ${
                     darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'
                   }`}
-                  style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                  style={{ fontFamily: "'Dancing Script', cursive" }}
                 >
                   {fact.value}
                 </div>
@@ -404,7 +404,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
           <div className="mb-12 flex items-end justify-between">
             <h2
               className="text-3xl md:text-4xl text-[#111111] tracking-tight"
-              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+              style={{ fontFamily: "'Dancing Script', cursive" }}
             >
               Recent <span className="italic">adventures</span>
             </h2>
@@ -446,7 +446,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
             <div className="md:col-span-4">
               <h2
                 className="text-2xl md:text-3xl text-[#111111] leading-snug"
-                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                style={{ fontFamily: "'Dancing Script', cursive" }}
               >
                 Building with <span className="italic">purpose</span> &amp; strong fundamentals
               </h2>
@@ -496,7 +496,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
             className={`text-4xl sm:text-6xl md:text-[5rem] leading-[1.02] tracking-tight ${
               darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'
             }`}
-            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+            style={{ fontFamily: "'Dancing Script', cursive" }}
           >
             Build the world with <span className="italic">intention</span>
           </h2>
