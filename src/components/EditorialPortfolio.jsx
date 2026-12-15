@@ -350,7 +350,10 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
                 <div className="p-6 md:p-7 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className={`text-lg md:text-xl font-semibold tracking-tight ${darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'}`}>
+                      <h3
+                        className={`text-xl md:text-2xl tracking-tight ${darkMode ? 'text-[#f5f5f5]' : 'text-[#111111]'}`}
+                        style={{ fontFamily: "'Satisfy', cursive" }}
+                      >
                         {project.title}
                       </h3>
                       <div className="flex items-center gap-2 shrink-0">
@@ -409,7 +412,7 @@ export default function EditorialPortfolio({ onSwitchTo3D }) {
           <div className="mb-12 flex items-end justify-between">
             <h2
               className="text-3xl md:text-4xl text-[#111111] tracking-tight"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: "'Satisfy', cursive" }}
             >
               Recent <span className="italic">adventures</span>
             </h2>
