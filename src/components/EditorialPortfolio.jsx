@@ -89,10 +89,10 @@ const ADVENTURES = [
   },
   {
     role: 'Open Source Contributor',
-    org: 'The Mifos Initiative (openMF/mcp-mifosx-self-service)',
+    org: 'The Mifos Initiative (openMF/mcp-mifosx-self-service & community-app)',
     period: 'Nov 2025 – Present',
-    detail: 'PR #24 (modular architecture refactor), PR #19 (CI/CD workflow speed), PR #7 & API/auth fixes.',
-    url: 'https://github.com/openMF/mcp-mifosx-self-service/pulls?q=is%3Apr+author%3Akeshavagr025',
+    detail: 'PR #24 (modular refactor), PR #19 (CI/CD speed), PR #7, plus contributions to openMF/community-app.',
+    url: 'https://github.com/openMF/community-app/pulls?q=is%3Apr+author%3Akeshavagr025',
   },
   {
     role: 'Full Stack Development Intern',

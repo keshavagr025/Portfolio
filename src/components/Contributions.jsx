@@ -79,6 +79,12 @@ const contributions = [
         url: 'https://github.com/openMF/mcp-mifosx-self-service/pull/7',
         status: 'PR',
       },
+      {
+        number: 'community-app',
+        title: 'View authored pull requests in openMF/community-app',
+        url: 'https://github.com/openMF/community-app/pulls?q=is%3Apr+author%3Akeshavagr025',
+        status: 'PR',
+      },
     ],
   },
   {
